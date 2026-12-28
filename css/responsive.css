@@ -1,0 +1,89 @@
+/* ===== TABLET / MOTO PAD 60 NEO (641px - 1024px) ===== */
+@media (max-width: 1024px) {
+  .building-shell { width: min(96vw, 940px); }
+  .building-frame { border-left-width: 12px; border-right-width: 12px; }
+  .roof-cap, .foundation-slab { margin-left: -6px; margin-right: -6px; }
+  .runway-room .side-gate { right: -12px; width: 18px; }
+  .side-gate span { right: 22px; }
+  .floor-room { padding: 26px 16px 20px; }
+  .ladder-well { right: 22px; width: 28px; }
+}
+
+/* ===== MOBILE PHONES (up to 640px) ===== */
+@media (max-width: 640px) {
+  body { padding-top: 96px; padding-bottom: 64px; }
+  .hud { padding: 8px 10px 10px; gap: 6px; justify-content: center; }
+  .hud-brand { width: 100%; justify-content: space-between; }
+  .hud-title { font-size: 0.82rem; letter-spacing: 0.6px; }
+  .hud-badge { font-size: 0.68rem; }
+  .hud-controls { width: 100%; justify-content: space-between; gap: 4px; }
+  .hud-btn { flex: 1; text-align: center; padding: 6px 6px; font-size: 0.7rem; }
+
+  .building-shell { width: 100%; margin-top: 10px; padding: 0 4px; }
+  .roof-cap { height: 42px; margin-left: 0; margin-right: 0; }
+  .roof-sign { font-size: 0.56rem; letter-spacing: 1.3px; padding: 2px 10px; margin-bottom: 6px; }
+  .building-frame {
+    border-left-width: 7px;
+    border-right-width: 7px;
+    box-shadow: inset 3px 0 0 var(--wall-edge), inset -3px 0 0 var(--wall-edge), 0 18px 40px rgba(0, 0, 0, 0.7);
+  }
+  .foundation-slab { margin-left: 0; margin-right: 0; padding: 12px 8px; font-size: 0.62rem; letter-spacing: 1.4px; }
+
+  .floor-room { padding: 22px 10px 16px; scroll-margin-top: 104px; }
+  .lamp { width: 64px; height: 7px; }
+  .floor-slab { height: 24px; padding-left: 10px; }
+  .slab-tag { font-size: 0.58rem; letter-spacing: 1px; padding: 1px 6px; }
+  .ladder-well { right: 12px; width: 22px; top: -12px; bottom: -12px; border-width: 3px; }
+  .runway-room .side-gate { right: -7px; width: 12px; height: 80px; }
+  .side-gate span { right: 14px; font-size: 0.5rem; letter-spacing: 1px; }
+
+  .room-head { gap: 8px; margin-bottom: 10px; }
+  .room-num { font-size: 0.66rem; padding: 2px 6px; }
+  .room-head h1, .room-head h2 { font-size: 0.92rem; line-height: 1.28; }
+  .stage-box { border-radius: 9px; }
+  .drag-hint { font-size: 0.6rem; padding: 3px 7px; right: 6px; top: 6px; }
+
+  .intro-credit { bottom: 5%; }
+  .credit-lead { font-size: 0.56rem; letter-spacing: 1.8px; margin-bottom: 2px; }
+  .credit-name { font-size: 0.92rem; letter-spacing: 1.2px; }
+
+  .action-bar { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .gold-btn { width: 100%; padding: 10px 12px; font-size: 0.8rem; }
+  .ctrl-row { width: 100%; justify-content: space-between; font-size: 0.74rem; padding: 7px 10px; }
+  .ctrl-row input[type="range"] { flex: 1; width: auto; max-width: 170px; }
+
+  .note-card { padding: 11px 12px; margin-top: 10px; }
+  .note-def { font-size: 0.82rem; }
+  .f-pill { font-size: 0.74rem; padding: 4px 8px; }
+  .eq-banner { font-size: 0.95rem; padding: 9px 6px; }
+  .sym-grid { grid-template-columns: 1fr; font-size: 0.76rem; }
+
+  .end-cards-grid { grid-template-columns: 1fr; gap: 12px; }
+  .pdf-card, .student-id-card { padding: 14px; }
+  .resume-pill { width: calc(100% - 20px); justify-content: space-between; font-size: 0.74rem; bottom: 12px; }
+  .resume-pill .gold-mini { flex: 0 0 auto; padding: 6px 12px; }
+}
+
+/* ===== PROJECTOR / LAPTOP (1200px+) ===== */
+@media (min-width: 1200px) {
+  .building-shell { width: min(1080px, 90vw); }
+  .floor-room { padding: 32px 28px 26px; }
+  .room-head h1, .room-head h2 { font-size: 1.32rem; }
+  .note-def { font-size: 0.96rem; }
+  .eq-banner { font-size: 1.48rem; padding: 13px; }
+  .f-pill { font-size: 0.86rem; }
+}
+
+/* ===== TOUCH FRIENDLY CONTROLS ===== */
+@media (pointer: coarse) {
+  .ctrl-row input[type="range"] { min-height: 28px; }
+  .hud-btn { min-height: 34px; }
+  .gold-btn { min-height: 40px; }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .student-id-card, .credit-name { animation: none; }
+  .credit-name { color: var(--gold-hi); background: none; }
+}
