@@ -2,343 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bernoulli's Theorem — Interactive Physics Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Bernoulli's Theorem — Interactive House</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-  <header class="hud" id="hud">
-    <div class="hud-brand">
-      <span class="hud-dot"></span>
-      <span class="hud-title">BERNOULLI LAB</span>
-      <span class="hud-badge" id="roomBadge">Room 1 / 10</span>
-    </div>
-    <div class="hud-controls">
-      <button class="hud-btn" id="btnPlayPause" type="button">Pause</button>
-      <button class="hud-btn" id="btnReplay" type="button">Replay</button>
-      <button class="hud-btn" id="btnSpeed" type="button">Normal</button>
-      <button class="hud-btn" id="btnSound" type="button">Sound Off</button>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="tourProgress"></div></div>
-  </header>
+  <!-- FULL-SCREEN LIVE 2D HOUSE & SCENE CANVAS -->
+  <canvas id="houseCanvas" aria-label="Interactive Bernoulli's Theorem House"></canvas>
 
-  <div class="resume-pill hidden" id="scrollPauseHint">
-    <span>Auto-Tour Paused</span>
-    <button class="hud-btn gold-mini" id="btnResumeFloat" type="button">Resume Tour</button>
+  <!-- CENTERED FULL-SCREEN OPENING TITLE & CREDIT CANVAS (NO BOX) -->
+  <div class="credit-layer hidden" id="creditLayer" aria-hidden="true">
+    <canvas id="creditCanvas"></canvas>
   </div>
 
-  <main class="building-shell" id="building">
-    <div class="roof-cap" aria-hidden="true">
-      <div class="roof-beam"></div>
-      <span class="roof-sign">OPEN-FRONT PHYSICS BUILDING</span>
+  <!-- UNINTERRUPTIBLE TOUCH LOCK SHIELD (ACTIVE DURING AUTO-PLAY & REPLAY) -->
+  <div class="video-lock-shield" id="videoLockShield" aria-hidden="true"></div>
+
+  <!-- TOP-LEFT SCENE BADGE (EXPLORE MODE INSIDE A ROOM / APP ONLY) -->
+  <div class="scene-badge hidden" id="sceneBadge">
+    <span id="sceneBadgeText">1. Pressure Energy</span>
+  </div>
+
+  <!-- TOP-RIGHT FIXED CORNER CONTROLS -->
+  <div class="top-right-ui">
+    <button class="back-btn hidden" id="btnBackHouse" type="button">← Back to House</button>
+    <div class="menu-wrap">
+      <button class="menu-btn" id="btnMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="menu-panel hidden" id="menuPanel" role="menu">
+        <button class="menu-item" id="btnReplay" type="button" role="menuitem">↻ Replay</button>
+        <button class="menu-item" id="btnSound" type="button" role="menuitem">Sound: Off</button>
+      </div>
     </div>
+  </div>
 
-    <div class="building-frame">
+  <!-- SUBTLE HINT (SHOWN ONLY AFTER VIDEO FINISHES IN FULL HOUSE VIEW) -->
+  <div class="explore-hint hidden" id="exploreHint">
+    Tap a room or outdoor scene • Drag to look around
+  </div>
 
-      <!-- ROOM 1: ROOF INTRO & MARVEL-STYLE TITLE -->
-      <section class="floor-room roof-room" id="room-1" data-room="1" data-title="Roof Intro">
-        <div class="room-head">
-          <span class="room-num">01</span>
-          <h1>Terrace Intro — Bernoulli's Theorem</h1>
-        </div>
-        <div class="stage-box intro-stage">
-          <canvas id="cvs-room-1" width="900" height="440"></canvas>
-          <canvas id="cvs-credits" width="900" height="440"></canvas>
-          <div class="intro-credit" id="introCredit">
-            <span class="credit-lead">Created &amp; Designed by</span>
-            <strong class="credit-name">Somnath Dey</strong>
-          </div>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-start-show" type="button">Press Golden Button</button>
-        </div>
-      </section>
+  <!-- MINIMAL RIGHT-SIDE FROSTED SLIDER CARD (EXPLORE MODE INSIDE ROOM / APP ONLY) -->
+  <aside class="control-card hidden" id="controlCard" aria-label="Scene Controls">
+    <div id="controlBody"></div>
+  </aside>
 
-      <div class="floor-slab"><span class="slab-tag">FLOOR 1 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 2: PRESSURE ENERGY -->
-      <section class="floor-room" id="room-2" data-room="2" data-title="Pressure Energy">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">02</span>
-          <h2>1. Energies of a Flowing Fluid — Pressure Energy</h2>
+  <!-- PARACHUTE LANDING: COMPACT STUDENT CARD + PDF LINK (EXPLORE MODE) -->
+  <div class="end-overlay hidden" id="endCardOverlay">
+    <div class="end-card">
+      <div class="end-card-head">
+        <div class="id-avatar">SD</div>
+        <div>
+          <span class="id-kicker">PROJECT BY</span>
+          <h3>Somnath Dey</h3>
         </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-2" width="900" height="350"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-pressure" type="button">Press Piston Switch</button>
-          <label class="ctrl-row">Piston Force
-            <input id="rng-pressure" type="range" min="1" max="10" value="3">
-            <span id="val-pressure">3</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">Energy possessed by a fluid due to its pressure.</p>
-          <div class="formula-row">
-            <span class="f-pill c-press">Formula: <strong>P · V</strong></span>
-            <span class="f-pill c-press">Per unit volume: <strong>P</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 2 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 3: KINETIC ENERGY -->
-      <section class="floor-room" id="room-3" data-room="3" data-title="Kinetic Energy">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">03</span>
-          <h2>Kinetic Energy</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-3" width="900" height="350"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-kinetic" type="button">Pull Speed Lever</button>
-          <label class="ctrl-row">Flow Speed
-            <input id="rng-kinetic" type="range" min="1" max="10" value="3">
-            <span id="val-kinetic">3</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">Energy possessed by a fluid due to its motion (velocity).</p>
-          <div class="formula-row">
-            <span class="f-pill c-kin">Formula: <strong>½mv²</strong></span>
-            <span class="f-pill c-kin">Per unit volume: <strong>½ρv²</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 3 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 4: POTENTIAL ENERGY -->
-      <section class="floor-room" id="room-4" data-room="4" data-title="Potential Energy">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">04</span>
-          <h2>Potential Energy</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-4" width="900" height="400"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-potential" type="button">Raise Water Tank</button>
-          <label class="ctrl-row">Height (h)
-            <input id="rng-height" type="range" min="1" max="10" value="2">
-            <span id="val-height">2.0 m</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">Energy possessed by a fluid due to its height above a reference level.</p>
-          <div class="formula-row">
-            <span class="f-pill c-pot">Formula: <strong>mgh</strong></span>
-            <span class="f-pill c-pot">Per unit volume: <strong>ρgh</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 4 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 5: MAIN BERNOULLI'S HALL -->
-      <section class="floor-room" id="room-5" data-room="5" data-title="Bernoulli's Hall">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">05</span>
-          <h2>2. Statement of Bernoulli's Theorem</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-5" width="900" height="420"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-venturi" type="button">Open Main Valve</button>
-          <label class="ctrl-row">Narrow Throat
-            <input id="rng-narrow" type="range" min="35" max="85" value="52">
-            <span id="val-narrow">52%</span>
-          </label>
-        </div>
-        <div class="note-card statement-card">
-          <p class="note-def">For an ideal (incompressible and non-viscous) fluid in streamline flow, the sum of pressure energy, kinetic energy, and potential energy per unit volume remains constant at every cross-section of the pipe.</p>
-          <div class="eq-banner">
-            <span class="c-press-t">P</span> + <span class="c-kin-t">½ρv²</span> + <span class="c-pot-t">ρgh</span> = <span class="c-gold-t">constant</span>
-          </div>
-          <ul class="sym-grid">
-            <li><strong>P</strong> = Pressure of the fluid</li>
-            <li><strong>ρ</strong> = Density of the fluid</li>
-            <li><strong>v</strong> = Velocity of the fluid</li>
-            <li><strong>g</strong> = Acceleration due to gravity</li>
-            <li><strong>h</strong> = Height above the reference line</li>
-          </ul>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 5 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 6: AEROPLANE WING LIFT (AEROFOIL) -->
-      <section class="floor-room runway-room" id="room-6" data-room="6" data-title="Aeroplane Wing Lift">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="side-gate" aria-hidden="true"><span>RUNWAY →</span></div>
-        <div class="room-head">
-          <span class="room-num">06</span>
-          <h2>3. Applications — Aeroplane Wing Lift (Aerofoil)</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-6" width="900" height="400"></canvas>
-          <span class="drag-hint hidden" id="wingDragHint">Drag wing to rotate 3D</span>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-wing" type="button">Launch Open-Top Jet</button>
-          <button class="hud-btn" id="btn-wing-zoom" type="button">Zoom 3D Wing</button>
-          <label class="ctrl-row">Air Speed
-            <input id="rng-airspeed" type="range" min="1" max="10" value="4">
-            <span id="val-airspeed">4</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">Air moves faster over the curved upper surface than below the flatter lower surface, creating lower pressure above and higher pressure below — producing upward lift.</p>
-          <div class="formula-row">
-            <span class="f-pill c-kin">Top: <strong>High v → Low P</strong></span>
-            <span class="f-pill c-press">Bottom: <strong>Low v → High P</strong></span>
-            <span class="f-pill c-gold">Net Force: <strong>Upward Lift ↑</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 6 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 7: ATOMIZER / PERFUME SPRAY -->
-      <section class="floor-room" id="room-7" data-room="7" data-title="Atomizer / Perfume Spray">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">07</span>
-          <h2>Atomizer / Perfume Spray</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-7" width="900" height="360"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-spray" type="button">Squeeze Rubber Bulb</button>
-          <label class="ctrl-row">Jet Speed
-            <input id="rng-spray" type="range" min="1" max="10" value="5">
-            <span id="val-spray">5</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">Squeezing the bulb blows fast air across the top of the dip tube, lowering pressure there. Higher atmospheric pressure pushes liquid up and breaks it into a fine mist.</p>
-          <div class="formula-row">
-            <span class="f-pill c-kin">Nozzle Top: <strong>High v → Low P</strong></span>
-            <span class="f-pill c-press">Bottle Liquid: <strong>High P (Patm) ↑</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 7 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 8: BLOWING OFF OF TIN ROOFS -->
-      <section class="floor-room" id="room-8" data-room="8" data-title="Tin Roofs">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">08</span>
-          <h2>Blowing off of Tin Roofs</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-8" width="900" height="370"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-roof" type="button">Trigger Storm Wind</button>
-          <label class="ctrl-row">Wind Speed
-            <input id="rng-wind" type="range" min="1" max="10" value="4">
-            <span id="val-wind">4</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">During a storm, strong wind rushes over the roof, sharply dropping pressure outside. Still air inside stays at higher pressure and pushes the tin roof upward.</p>
-          <div class="formula-row">
-            <span class="f-pill c-kin">Above Roof: <strong>Fast Wind → Low P</strong></span>
-            <span class="f-pill c-press">Inside Room: <strong>Still Air → High P ↑</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab"><span class="slab-tag">FLOOR 8 ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 9: SPINNING BALL (MAGNUS EFFECT) -->
-      <section class="floor-room" id="room-9" data-room="9" data-title="Magnus Effect">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="room-head">
-          <span class="room-num">09</span>
-          <h2>Spinning Ball (Magnus Effect)</h2>
-        </div>
-        <div class="stage-box">
-          <canvas id="cvs-room-9" width="900" height="370"></canvas>
-        </div>
-        <div class="action-bar">
-          <button class="gold-btn" id="btn-magnus" type="button">Kick Spinning Ball</button>
-          <label class="ctrl-row">Spin Rate
-            <input id="rng-spin" type="range" min="-10" max="10" value="6">
-            <span id="val-spin">+6</span>
-          </label>
-        </div>
-        <div class="note-card">
-          <p class="note-def">A spinning ball speeds up airflow on one side and slows it down on the opposite side. The pressure difference curves the ball's path toward the lower-pressure side.</p>
-          <div class="formula-row">
-            <span class="f-pill c-kin">Same-Dir Side: <strong>High v → Low P</strong></span>
-            <span class="f-pill c-press">Opp-Dir Side: <strong>Low v → High P</strong></span>
-            <span class="f-pill c-gold">Curve: <strong>Magnus Force</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="floor-slab exit-slab"><span class="slab-tag">PARACHUTE EXIT ↓</span><span class="ladder-well" aria-hidden="true"></span></div>
-
-      <!-- ROOM 10: PARACHUTE LANDING, PDF & STUDENT ID CARD -->
-      <section class="floor-room landing-room" id="room-10" data-room="10" data-title="Final Card">
-        <div class="room-head">
-          <span class="room-num">10</span>
-          <h2>Handwritten Assignment &amp; Student Card</h2>
-        </div>
-        <div class="stage-box landing-stage">
-          <canvas id="cvs-room-10" width="900" height="270"></canvas>
-        </div>
-        <div class="end-cards-grid">
-          <div class="pdf-card">
-            <span class="card-kicker">ASSIGNMENT COPY (PDF)</span>
-            <h3>Handwritten Notes — Bernoulli's Theorem</h3>
-            <p>View the complete handwritten Class 11 Physics assignment matching every room in this lab.</p>
-            <a class="gold-btn pdf-btn" id="pdfDriveLink" href="#" target="_blank" rel="noopener noreferrer">Open Google Drive PDF</a>
-            <span class="pdf-note" id="pdfLinkNote">Link main.js mein add karna baaki hai</span>
-          </div>
-          <div class="student-id-card" id="studentIdCard">
-            <div class="id-top">
-              <div class="id-avatar" aria-hidden="true">SD</div>
-              <div>
-                <span class="id-tag">STUDENT ID CARD</span>
-                <h3 class="id-name">Somnath Dey</h3>
-              </div>
-            </div>
-            <ul class="id-details">
-              <li><span>Class</span><strong>11 (Science)</strong></li>
-              <li><span>Roll No.</span><strong>60</strong></li>
-              <li><span>School</span><strong>SS +2 High School, Gamharia</strong></li>
-              <li><span>Project</span><strong>Bernoulli's Theorem</strong></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
+      </div>
+      <div class="id-meta">
+        <span>Class 11</span>
+        <span>Roll No. 60</span>
+        <span>SS +2 High School, Gamharia</span>
+      </div>
+      <a class="pdf-link is-disabled" id="pdfDriveLink" href="#landing" aria-disabled="true">Handwritten PDF (Coming Soon)</a>
+      <span class="pdf-note" id="pdfLinkNote">Diagrams complete hone par PDF yahan add hogi</span>
     </div>
+  </div>
 
-    <div class="foundation-slab" aria-hidden="true">
-      <span>GROUND LEVEL — END OF TOUR</span>
+  <!-- DAYLIGHT 3D AEROFOIL POPUP (AEROPLANE WING SCENE) -->
+  <div class="wing-modal hidden" id="wing3dOverlay" role="dialog" aria-modal="true" aria-label="3D Aeroplane Wing">
+    <div class="wing-modal-card">
+      <div class="wing-modal-head">
+        <div>
+          <span class="wing-kicker">3D VIEW</span>
+          <strong>Aeroplane Wing — Drag to Rotate</strong>
+        </div>
+        <button class="back-btn" id="btnCloseWing3d" type="button">Close</button>
+      </div>
+      <canvas id="wing3dCanvas" width="840" height="440"></canvas>
+      <div class="wing-modal-foot">
+        <label class="wing-slider-wrap">
+          <span>Air Speed</span>
+          <input id="wing3dAirSlider" type="range" min="1" max="10" value="7">
+          <strong id="wing3dAirVal">7</strong>
+        </label>
+        <span class="wing-tip">Fast Air (Top) • High Push (Bottom)</span>
+      </div>
     </div>
-  </main>
+  </div>
 
   <script src="js/rud.js"></script>
   <script src="js/credits.js"></script>
-  <script src="js/sims-energy.js"></script>
-  <script src="js/sims-apps.js"></script>
-  <script src="js/autoTour.js"></script>
+  <script src="js/house.js"></script>
+  <script src="js/sims-indoor.js"></script>
+  <script src="js/sims-outdoor.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
