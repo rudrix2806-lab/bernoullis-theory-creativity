@@ -46,8 +46,7 @@
 
   function demoPulse(time, isTour, baseVal) {
     if (!isTour) return clamp(baseVal || 7, 1, 10);
-    var w = 0.5 + 0.5 * Math.sin(time * 2.25);
-    return 2 + w * 8;
+    return 2 + (0.5 + 0.5 * Math.sin(time * 2.25)) * 8;
   }
 
   var IndoorSims = {
@@ -115,10 +114,10 @@
         rightTarget: { x: (handleEndX - rudX) / rudScale, y: (handleEndY - floorY) / rudScale }
       });
 
-      art.drawPointerLabel(ctx, { text: "Water Pump", lx: cx - cylW * 0.45, ly: cylTop - 52, tx: pivotX, ty: pivotY, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "High Pressure", lx: cx - cylW * 0.85, ly: (pistonY + cylBot) / 2, tx: cx - cylW * 0.22, ty: (pistonY + cylBot) / 2, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Rising Water", lx: elbowX + 76, ly: tubeTop + 48, tx: elbowX + 12, ty: tubeTop + 56, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Pressure Gauge", lx: gX + 4, ly: gY - gR - 26, tx: gX, ty: gY - gR + 4, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Water Pump",     lx: cx - cylW * 0.45, ly: cylTop - 52,      tx: pivotX,         ty: pivotY,             viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "High Pressure",  lx: cx - cylW * 0.85, ly: (pistonY + cylBot) / 2, tx: cx - cylW * 0.22, ty: (pistonY + cylBot) / 2, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Rising Water",   lx: elbowX + 76,      ly: tubeTop + 48,       tx: elbowX + 12,   ty: tubeTop + 56,      viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Pressure Gauge", lx: gX + 4,           ly: gY - gR - 26,       tx: gX,              ty: gY - gR + 4,       viewW: safeW, viewH: h, fontSize: 13 });
     },
 
     drawRoom2: function (ctx, w, h, time, val, isTour) {
@@ -166,10 +165,10 @@
       ctx.fillRect(tapX - jW / 2, tapY + 24, jW, floorY + 12 - (tapY + 24));
 
       window.Rud.draw(ctx, { x: Math.max(60, pipeX - 12), y: floorY, scale: clamp(h / 520, 0.78, 1.32), facing: 1, pose: "point", time: time, mood: "happy" });
-      art.drawPointerLabel(ctx, { text: "Water Pipe", lx: pipeX + pipeW * 0.2, ly: pipeY - pipeH * 0.85, tx: pipeX + pipeW * 0.2, ty: pipeY - pipeH * 0.45, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Fast Flow", lx: pipeX + pipeW * 0.34, ly: pipeY + pipeH * 0.88, tx: pipeX + pipeW * 0.34, ty: pipeY + pipeH * 0.35, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Spinning Wheel", lx: wheelX, ly: pipeY - pipeH * 0.88, tx: wheelX, ty: pipeY - pipeH * 0.42, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Water Tap", lx: tapX, ly: tapY - 56, tx: tapX, ty: tapY - 22, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Water Pipe",     lx: pipeX + pipeW * 0.2,  ly: pipeY - pipeH * 0.85, tx: pipeX + pipeW * 0.2,  ty: pipeY - pipeH * 0.45, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Fast Flow",      lx: pipeX + pipeW * 0.34, ly: pipeY + pipeH * 0.88, tx: pipeX + pipeW * 0.34, ty: pipeY + pipeH * 0.35, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Spinning Wheel", lx: wheelX,               ly: pipeY - pipeH * 0.88, tx: wheelX,               ty: pipeY - pipeH * 0.42, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Water Tap",      lx: tapX,                 ly: tapY - 56,          tx: tapX,                 ty: tapY - 22,          viewW: safeW, viewH: h, fontSize: 13 });
     },
 
     drawRoom3: function (ctx, w, h, time, val, isTour) {
@@ -207,9 +206,9 @@
       ctx.beginPath(); ctx.moveTo(nozX + 20, nozY); ctx.quadraticCurveTo(nozX + reach * 0.65, nozY + 6, Math.min(trayX + 55, nozX + reach + 24), floorY + 8); ctx.stroke();
 
       window.Rud.draw(ctx, { x: Math.max(58, frameX - 54), y: floorY, scale: clamp(h / 520, 0.78, 1.32), facing: 1, pose: "crank", phase: time * (2.5 + hFrac * 3.5), time: time, mood: "happy" });
-      art.drawPointerLabel(ctx, { text: "Overhead Tank", lx: p2X, ly: tankTop - 44, tx: p2X, ty: tankTop + 6, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Height Scale", lx: rulerX - 46, ly: floorY - 76, tx: rulerX + 4, ty: floorY - 76, viewW: safeW, viewH: h, fontSize: 13 });
-      art.drawPointerLabel(ctx, { text: "Water Flow", lx: nozX + reach * 0.6 + 44, ly: nozY + 34, tx: nozX + reach * 0.45, ty: nozY + 28, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Overhead Tank", lx: p2X,                ly: tankTop - 44, tx: p2X,                ty: tankTop + 6, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Height Scale",  lx: rulerX - 46,        ly: floorY - 76,  tx: rulerX + 4,         ty: floorY - 76, viewW: safeW, viewH: h, fontSize: 13 });
+      art.drawPointerLabel(ctx, { text: "Water Flow",    lx: nozX + reach * 0.6 + 44, ly: nozY + 34, tx: nozX + reach * 0.45, ty: nozY + 28, viewW: safeW, viewH: h, fontSize: 13 });
     },
 
     drawRoom4: function (ctx, w, h, time, val, isTour) {
@@ -293,10 +292,10 @@
       ctx.fillStyle = "#d9e3ea"; ctx.fillRect(tapX - 24, floorY + 2, 76 + jetCurve, 18); ctx.strokeRect(tapX - 24, floorY + 2, 76 + jetCurve, 18);
 
       window.Rud.draw(ctx, { x: pipeX - 58, y: floorY, scale: clamp(h / 560, 0.68, 1.15), facing: 1, pose: "point", time: time, mood: "happy" });
-      art.drawPointerLabel(ctx, { text: "Pressure Energy", lx: pumpX + 8, ly: floorY - pumpH - 54, tx: pumpX, ty: floorY - pumpH - 12, viewW: safeW, viewH: h, fontSize: 12, bg: "#dceeff" });
-      art.drawPointerLabel(ctx, { text: "Potential Energy", lx: tankX + tankW / 2, ly: tankTop - 42, tx: tankX + tankW / 2, ty: tankTop + 4, viewW: safeW, viewH: h, fontSize: 12, bg: "#eee4fb" });
-      art.drawPointerLabel(ctx, { text: "Kinetic Energy", lx: pipeX + pipeW * 0.5, ly: pipeY + wideH + 28, tx: pipeX + pipeW * 0.5, ty: pipeY + narrowH + 2, viewW: safeW, viewH: h, fontSize: 12, bg: "#dff7e9" });
-      art.drawPointerLabel(ctx, { text: "Low Level", lx: tubes[1].x, ly: pipeY - narrowH - tH - 16, tx: tubes[1].x, ty: pipeY - narrowH - tH * tubes[1].lvl, viewW: safeW, viewH: h, fontSize: 12 });
+      art.drawPointerLabel(ctx, { text: "Pressure Energy",  lx: pumpX + 8,          ly: floorY - pumpH - 54, tx: pumpX,            ty: floorY - pumpH - 12, viewW: safeW, viewH: h, fontSize: 12, bg: "#dceeff" });
+      art.drawPointerLabel(ctx, { text: "Potential Energy", lx: tankX + tankW / 2,  ly: tankTop - 42,        tx: tankX + tankW / 2, ty: tankTop + 4,        viewW: safeW, viewH: h, fontSize: 12, bg: "#eee4fb" });
+      art.drawPointerLabel(ctx, { text: "Kinetic Energy",   lx: pipeX + pipeW * 0.5, ly: pipeY + wideH + 28, tx: pipeX + pipeW * 0.5, ty: pipeY + narrowH + 2, viewW: safeW, viewH: h, fontSize: 12, bg: "#dff7e9" });
+      art.drawPointerLabel(ctx, { text: "Low Level",        lx: tubes[1].x,         ly: pipeY - narrowH - tH - 16, tx: tubes[1].x, ty: pipeY - narrowH - tH * tubes[1].lvl, viewW: safeW, viewH: h, fontSize: 12 });
     }
   };
 
